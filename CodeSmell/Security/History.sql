@@ -1,5 +1,4 @@
-﻿CREATE SCHEMA [History]
+CREATE SCHEMA [History]
     AUTHORIZATION [dbo];
-
-
+GO
 

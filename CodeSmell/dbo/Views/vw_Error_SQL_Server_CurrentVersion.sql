@@ -1,4 +1,4 @@
-﻿CREATE VIEW [dbo].[vw_Error_SQL_Server_CurrentVersion] AS
+CREATE VIEW [dbo].[vw_Error_SQL_Server_CurrentVersion] AS
 	SELECT	E.ID,
 			CONCAT('CS',CONCAT(REPLICATE('0',7 - LEN(E.ID)),E.ID))[CatalogNumber],
 			SG.Subject + ' - ' + E.Name Type,
@@ -14,11 +14,11 @@
 	FROM	dbo.App_Error E
 			INNER JOIN dbo.App_CL_ErrVerPet CL ON E.ID = CL.ErrorID
 			INNER JOIN dbo.App_DBVersion V ON E.DBVersionID = V.ID
-			INNER JOIN dbo.App_RegexPettern RP ON RP.ID = CL.RegexPetternID
+			INNER JOIN dbo.App_RegexPattern RP ON RP.ID = CL.RegexPetternID
             INNER JOIN dbo.App_SubjectGroup SG ON SG.ID = E.SubjectGroupID
 			INNER JOIN dbo.App_Severity S ON S.ID = E.SeverityID
 			INNER JOIN dbo.App_enum_SearchRegexMethod SRM ON SRM.ID = CL.SearchRegexMethodID
-            LEFT JOIN  dbo.App_RegexPettern NIRP ON NIRP.ID = CL.[NotIn_RegexPetternID]
+            LEFT JOIN  dbo.App_RegexPattern NIRP ON NIRP.ID = CL.[NotIn_RegexPetternID]
 			LEFT JOIN dbo.App_CodeType CT ON CT.ID = CL.CodeTypeID
 	WHERE	V.ID <= @@MicrosoftVersion / 0x1000000
 			AND E.IsActive = 1
@@ -41,3 +41,5 @@
 			INNER JOIN dbo.App_Severity S ON S.ID = GC.SeverityID
 	WHERE	GC.IsActive = 1
 			AND V.ID <= @@MicrosoftVersion / 0x1000000
+GO
+

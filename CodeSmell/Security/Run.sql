@@ -1,3 +1,4 @@
-﻿CREATE SCHEMA [Run]
+CREATE SCHEMA [Run]
     AUTHORIZATION [dbo];
+GO
 

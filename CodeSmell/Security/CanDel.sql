@@ -1,0 +1,4 @@
+CREATE SCHEMA [CanDel]
+    AUTHORIZATION [dbo];
+GO
+

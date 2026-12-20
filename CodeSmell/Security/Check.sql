@@ -1,3 +1,4 @@
-﻿CREATE SCHEMA [Check]
+CREATE SCHEMA [Check]
     AUTHORIZATION [dbo];
+GO
 

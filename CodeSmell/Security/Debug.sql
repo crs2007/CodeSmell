@@ -1,0 +1,4 @@
+CREATE SCHEMA [Debug]
+    AUTHORIZATION [dbo];
+GO
+

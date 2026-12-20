@@ -1,4 +1,4 @@
-﻿CREATE VIEW [dbo].[vw_GeneralCheck] AS
+CREATE VIEW [dbo].[vw_GeneralCheck] AS
 	SELECT	GC.[ID],
 		GC.[Name],
 		[IsActive],
@@ -19,3 +19,5 @@ FROM	[dbo].[App_GeneralCheck]		GC
 		INNER JOIN dbo.App_Severity		S ON S.ID = GC.SeverityID
 		INNER JOIN dbo.App_SubjectGroup SG ON GC.SubjectGroupID = SG.ID
 WHERE	IsActive = 1;	-- Active Only
+GO
+

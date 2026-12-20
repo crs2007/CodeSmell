@@ -1,14 +1,13 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <Name>CodeSmell</Name>
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectVersion>4.1</ProjectVersion>
-    <ProjectGuid>{933fc751-7635-4495-9a8f-ae72b26cd7b9}</ProjectGuid>
-    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql130DatabaseSchemaProvider</DSP>
+    <ProjectGuid>{fb11d321-dd45-4758-a821-b99e2a63599e}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql160DatabaseSchemaProvider</DSP>
     <OutputType>Database</OutputType>
     <RootPath>
     </RootPath>
@@ -17,12 +16,25 @@
     <ModelCollation>1033, CI</ModelCollation>
     <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
     <DeployToDatabase>True</DeployToDatabase>
-    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <TargetLanguage>CS</TargetLanguage>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <SqlServerVerification>False</SqlServerVerification>
     <IncludeCompositeObjects>True</IncludeCompositeObjects>
     <TargetDatabaseSet>True</TargetDatabaseSet>
+    <GenerateCreateScript>False</GenerateCreateScript>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <OutputPath>bin\Release\</OutputPath>
@@ -35,190 +47,187 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <OutputPath>bin\Debug\</OutputPath>
-    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
-    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <DefineDebug>true</DefineDebug>
-    <DefineTrace>true</DefineTrace>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">11.0</VisualStudioVersion>
-    <!-- Default to the v11.0 targets path if the targets file for the current VS version is not found -->
     <SSDTExists Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets')">True</SSDTExists>
     <VisualStudioVersion Condition="'$(SSDTExists)' == ''">11.0</VisualStudioVersion>
   </PropertyGroup>
-  <Import Condition="'$(SQLDBExtensionsRefPath)' != ''" Project="$(SQLDBExtensionsRefPath)\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
-  <Import Condition="'$(SQLDBExtensionsRefPath)' == ''" Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <Import Condition="'$(NetCoreBuild)' != 'true'" Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
   <ItemGroup>
-    <Folder Include="Properties" />
-    <Folder Include="dbo\" />
-    <Folder Include="dbo\Tables\" />
-    <Folder Include="Server\" />
-    <Folder Include="Server\Tables\" />
-    <Folder Include="History\" />
-    <Folder Include="History\Tables\" />
-    <Folder Include="Background\" />
-    <Folder Include="Background\Tables\" />
-    <Folder Include="dbo\Views\" />
-    <Folder Include="dbo\Functions\" />
-    <Folder Include="dbo\Stored Procedures\" />
-    <Folder Include="Setup\" />
-    <Folder Include="Setup\Stored Procedures\" />
-    <Folder Include="Server\Stored Procedures\" />
-    <Folder Include="History\Stored Procedures\" />
-    <Folder Include="Background\Stored Procedures\" />
-    <Folder Include="dbo\User Defined Types\" />
-    <Folder Include="Assemblies\" />
-    <Folder Include="Security\" />
-    <Folder Include="Util\" />
-    <Folder Include="Util\Stored Procedures\" />
+    <Folder Include="Assemblies" />
+    <Folder Include="Background" />
+    <Folder Include="Background\StoredProcedures" />
+    <Folder Include="Background\Tables" />
+    <Folder Include="DatabaseTriggers" />
+    <Folder Include="dbo" />
+    <Folder Include="dbo\Functions" />
+    <Folder Include="dbo\StoredProcedures" />
+    <Folder Include="dbo\Tables" />
+    <Folder Include="dbo\UserDefinedTypes" />
+    <Folder Include="dbo\Views" />
+    <Folder Include="History" />
+    <Folder Include="History\StoredProcedures" />
+    <Folder Include="History\Tables" />
+    <Folder Include="Security" />
+    <Folder Include="Server" />
+    <Folder Include="Server\StoredProcedures" />
+    <Folder Include="Server\Tables" />
+    <Folder Include="Setup" />
+    <Folder Include="Setup\StoredProcedures" />
+    <Folder Include="Storage" />
+    <Folder Include="Util" />
+    <Folder Include="Util\Functions" />
+    <Folder Include="Util\StoredProcedures" />
   </ItemGroup>
   <ItemGroup>
-    <Build Include="dbo\Tables\Setup_GlobleParameter.sql" />
-    <Build Include="dbo\Tables\Mng_ApplicationErrorLog.sql" />
-    <Build Include="dbo\Tables\App_SubjectGroup.sql" />
-    <Build Include="dbo\Tables\App_SQLServerVersion.sql" />
-    <Build Include="dbo\Tables\App_Severity.sql" />
-    <Build Include="dbo\Tables\App_RegexPettern.sql" />
-    <Build Include="dbo\Tables\App_GeneralCheck.sql" />
-    <Build Include="dbo\Tables\App_Exclusion.sql" />
-    <Build Include="dbo\Tables\App_Error.sql" />
-    <Build Include="dbo\Tables\App_enum_SearchRegexMethod.sql" />
-    <Build Include="dbo\Tables\App_DBVersion.sql" />
+    <Build Include="Assemblies\CLR_Util.sql" />
+    <Build Include="Background\StoredProcedures\usp_INNER_PopulateTable.sql" />
+    <Build Include="Background\Tables\Inner_sql_DefinitionRegex.sql" />
+    <Build Include="Background\Tables\Inner_sql_modules.sql" />
+    <Build Include="Background\Tables\Inner_sql_ObjectNameRegex.sql" />
+    <Build Include="dbo\Functions\GetParsedPERSIName.sql" />
+    <Build Include="dbo\Functions\Setup_GetGlobalParm.sql" />
+    <Build Include="dbo\Functions\ufn_get_default_path.sql" />
+    <Build Include="dbo\StoredProcedures\usp_App_RunCheck_Object.sql" />
+    <Build Include="dbo\StoredProcedures\usp_App_RunCheck.sql" />
+    <Build Include="dbo\StoredProcedures\usp_App_RunValidationCheckOnSP.sql" />
+    <Build Include="dbo\StoredProcedures\usp_App_TestSP_SupposedToFail.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Bug_dm_db_index_usage_stats.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Database_BackupLocation.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Database_CheckDB.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Database_CollationMismatch.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Database_CollationMismatchTempDB.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Database_LastBackup.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Database_LastLogBackup.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Database_LOGFileSize.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Database_LOGFileSizeVSDataFileSize.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Database_msdbDataFileSize.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Database_UnusedParameterOnSP.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Database_UnusedSP.sql" />
+    <Build Include="dbo\StoredProcedures\usp_DatabaseValidation_CheckReferncedDB.sql" />
+    <Build Include="dbo\StoredProcedures\usp_DesignStandard_ColumnLowerLetter.sql" />
+    <Build Include="dbo\StoredProcedures\usp_DesignStandard_InvalidFKName.sql" />
+    <Build Include="dbo\StoredProcedures\usp_DesignStandard_InvalidPKName.sql" />
+    <Build Include="dbo\StoredProcedures\usp_DesignStandard_InvalidUQName.sql" />
+    <Build Include="dbo\StoredProcedures\usp_DesignStandard_MissingGDPRSuportEncryptionOriginalDataType.sql" />
+    <Build Include="dbo\StoredProcedures\usp_DesignStandard_MissingGDPRSuportMasking.sql" />
+    <Build Include="dbo\StoredProcedures\usp_DesignStandard_ProcedureBodyCheck.sql" />
+    <Build Include="dbo\StoredProcedures\usp_DesignStandard_TempTableConditionalCreate.sql" />
+    <Build Include="dbo\StoredProcedures\usp_DesignStandard_UnusedPartition.sql" />
+    <Build Include="dbo\StoredProcedures\usp_DesignStandard_UseOfIdentity.sql" />
+    <Build Include="dbo\StoredProcedures\usp_DesignStandards_CheckInputsPrefix.sql" />
+    <Build Include="dbo\StoredProcedures\usp_DesignStandards_CleanOldVersionSPs.sql" />
+    <Build Include="dbo\StoredProcedures\usp_DesignStandards_NewParamMustHaveDefault.sql" />
+    <Build Include="dbo\StoredProcedures\usp_DesignStandards_ThreePartNames.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Index_FindDisabledIndexes.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Index_FindIndexesNotInUse.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Index_FindMissingIndex.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Index_FindNunWithManyColumns.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Index_FindOverLength.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Index_ViewHeap.sql" />
+    <Build Include="dbo\StoredProcedures\usp_msdb_DeleteBackupHistory.sql" />
+    <Build Include="dbo\StoredProcedures\usp_msdb_DeleteHistory.sql" />
+    <Build Include="dbo\StoredProcedures\usp_msdb_DeleteJobHistory.sql" />
+    <Build Include="dbo\StoredProcedures\usp_msdb_DeleteMailHistory.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Schema_BrokenDependencies.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Schema_ClustredUniqueidentifier.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Schema_CurrectDatabase.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Schema_DefaultConstraintThatNotRelevant.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Schema_DeprecatedImageType.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Schema_FindErrorOutputNotInRightUse.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Schema_FindMissingCommentFromToday.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Schema_FindMissingExecutePermissions.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Schema_FindMissingPermissionsForDecrypt.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Schema_FindMissingPermissionsForEncrypt.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Schema_FindNonCompileObject.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Schema_FindPreviousModifications.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Schema_FindWrapperToPreviousSPVersion.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Schema_IdentCurrentLeft.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Schema_NotTrustedConstreints.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Schema_PartitionLevelLockEscalation.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Schema_QuotedIdentifierOff.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Schema_SchemaAsUser.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Schema_SelectAll.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Schema_SmallVariableLength.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Schema_TimeStampRowversionNullable.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Schema_TriggerWitoutSETNOCOUNT.sql" />
+    <Build Include="dbo\StoredProcedures\usp_Schema_ViewDependOnView.sql" />
+    <Build Include="dbo\StoredProcedures\usp_SQLskills_ExposeColsInIndexLevels_INCLUDE_UNORDERED.sql" />
+    <Build Include="dbo\StoredProcedures\usp_SQLskills_SQL2008_finddupes_helpindex.sql" />
+    <Build Include="dbo\StoredProcedures\usp_SQLskills_SQL2008_finddupes.sql" />
+    <Build Include="dbo\StoredProcedures\usp_UserCodeSmells_db_ReplicationNaming.sql" />
+    <Build Include="dbo\StoredProcedures\usp_UserCodeSmells_db_ReplicationObject.sql" />
+    <Build Include="dbo\StoredProcedures\usp_UserCodeSmells_NonCompiledOldVersionSPs.sql" />
     <Build Include="dbo\Tables\App_CL_ErrVerPet.sql" />
-    <Build Include="Server\Tables\Passwords.sql" />
-    <Build Include="Server\Tables\VM_MemoryOverhead.sql" />
+    <Build Include="dbo\Tables\App_CodeType.sql" />
+    <Build Include="dbo\Tables\App_DBVersion.sql" />
+    <Build Include="dbo\Tables\App_enum_SearchRegexMethod.sql" />
+    <Build Include="dbo\Tables\App_Error.sql" />
+    <Build Include="dbo\Tables\App_Exception.sql" />
+    <Build Include="dbo\Tables\App_Exclusion.sql" />
+    <Build Include="dbo\Tables\App_GeneralCheck.sql" />
+    <Build Include="dbo\Tables\App_IgnoreList.sql" />
+    <Build Include="dbo\Tables\App_ParameterSnapshot.sql" />
+    <Build Include="dbo\Tables\App_RegexPattern.sql" />
+    <Build Include="dbo\Tables\App_Severity.sql" />
+    <Build Include="dbo\Tables\App_SQLServerVersion.sql" />
+    <Build Include="dbo\Tables\App_SubjectGroup.sql" />
+    <Build Include="dbo\Tables\Mng_ApplicationErrorLog.sql" />
+    <Build Include="dbo\Tables\Setup_GlobalParameter.sql" />
+    <Build Include="dbo\Tables\Setup_Players.sql" />
+    <Build Include="dbo\Tables\TriggerEvent.sql" />
+    <Build Include="dbo\UserDefinedTypes\IgnoreList.sql" />
+    <Build Include="dbo\UserDefinedTypes\IntArray.sql" />
+    <Build Include="dbo\Views\vw_Error_SQL_Server_2008.sql" />
+    <Build Include="dbo\Views\vw_Error_SQL_Server_2012.sql" />
+    <Build Include="dbo\Views\vw_Error_SQL_Server_CurrentVersion.sql" />
+    <Build Include="dbo\Views\vw_GeneralCheck.sql" />
+    <Build Include="History\StoredProcedures\usp_GetLastDefaultParameter.sql" />
+    <Build Include="History\StoredProcedures\usp_GetLastRunningDetail.sql" />
+    <Build Include="History\StoredProcedures\usp_SetCleanUp.sql" />
+    <Build Include="History\StoredProcedures\usp_SetIgnoreList.sql" />
     <Build Include="History\Tables\App_DetailRun.sql" />
     <Build Include="History\Tables\App_IgnoreList.sql" />
     <Build Include="History\Tables\App_MainRun.sql" />
-    <Build Include="Background\Tables\Inner_sql_ObjectNameRegex.sql" />
-    <Build Include="Background\Tables\Inner_sql_DefinitionRegex.sql" />
-    <Build Include="Background\Tables\Inner_sql_modules.sql" />
-    <Build Include="dbo\Views\vw_Error_SQL_Server_CurrentVersion.sql" />
-    <Build Include="dbo\Views\vw_Error_SQL_Server_2012.sql" />
-    <Build Include="dbo\Views\vw_Error_SQL_Server_2008.sql" />
-    <Build Include="dbo\Functions\ufn_Util_clr_RegexReplace.sql" />
-    <Build Include="dbo\Functions\ufn_Util_clr_RegexIsMatch.sql" />
-    <Build Include="dbo\Functions\ufn_get_default_path.sql" />
-    <Build Include="dbo\Functions\Setup_GetGlobalParm.sql" />
-    <Build Include="dbo\Functions\ufn_Util_clr_RegexSplit.sql" />
-    <Build Include="dbo\Functions\ufn_Util_clr_RegexMatch.sql" />
-    <Build Include="dbo\Stored Procedures\usp_SQLskills_SQL2008_finddupes_helpindex.sql" />
-    <Build Include="dbo\Stored Procedures\usp_SQLskills_SQL2008_finddupes.sql" />
-    <Build Include="dbo\Stored Procedures\usp_SQLskills_ExposeColsInIndexLevels_INCLUDE_UNORDERED.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Schema_ViewDependOnView.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Schema_TriggerWitoutSETNOCOUNT.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Schema_TimeStampRowversionNullable.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Schema_SmallVariableLength.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Schema_SelectAll.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Schema_SchemaAsUser.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Schema_QuotedIdentifierOff.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Schema_PartitionLevelLockEscalation.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Schema_NotTrustedConstreints.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Schema_IdentCurrentLeft.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Schema_FindNonCompileObject.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Schema_DeprecatedImageType.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Schema_DefaultConstraintThatNotRelevant.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Schema_ClustredUniqueidentifier.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Schema_BrokenDependencies.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Index_ViewHeap.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Index_FindOverLength.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Index_FindNunWithManyColumns.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Index_FindMissingIndex.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Index_FindIndexesNotInUse.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Index_FindDisabledIndexes.sql" />
-    <Build Include="dbo\Stored Procedures\usp_DesignStandard_InvalidUQName.sql" />
-    <Build Include="dbo\Stored Procedures\usp_DesignStandard_InvalidPKName.sql" />
-    <Build Include="dbo\Stored Procedures\usp_DesignStandard_InvalidFKName.sql" />
-    <Build Include="dbo\Stored Procedures\usp_DesignStandard_ColumnLowerLetter.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Database_UnusedSP.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Database_UnusedParameterOnSP.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Database_msdbDataFileSize.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Database_LOGFileSizeVSDataFileSize.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Database_LOGFileSize.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Database_LastLogBackup.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Database_LastBackup.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Database_CollationMismatchTempDB.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Database_CollationMismatch.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Database_CheckDB.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Database_BackupLocation.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Bug_dm_db_index_usage_stats.sql" />
-    <Build Include="dbo\Stored Procedures\usp_App_RunValidationCheckOnSP.sql" />
-    <Build Include="dbo\Stored Procedures\usp_App_RunCheck.sql" />
-    <Build Include="dbo\Stored Procedures\ups_msdb_DeleteMailHistory.sql" />
-    <Build Include="dbo\Stored Procedures\ups_msdb_DeleteJobHistory.sql" />
-    <Build Include="dbo\Stored Procedures\ups_msdb_DeleteHistory.sql" />
-    <Build Include="dbo\Stored Procedures\ups_msdb_DeleteBackupHistory.sql" />
-    <Build Include="Setup\Stored Procedures\usp_CleanUp.sql" />
-    <Build Include="Setup\Stored Procedures\usp_CreateSPTemplate.sql" />
-    <Build Include="Setup\Stored Procedures\usp_StatUp.sql" />
-    <Build Include="Server\Stored Procedures\usp_App_RunCheck.sql" />
-    <Build Include="History\Stored Procedures\usp_GetLastDefaultParameter.sql" />
-    <Build Include="History\Stored Procedures\usp_SetIgnoreList.sql" />
-    <Build Include="History\Stored Procedures\usp_GetLastRunningDetail.sql" />
-    <Build Include="Background\Stored Procedures\usp_INNER_PopulateTable.sql" />
-    <Build Include="dbo\User Defined Types\IntArray.sql" />
-    <Build Include="dbo\User Defined Types\IgnoreList.sql" />
-    <Build Include="Security\Setup.sql" />
-    <Build Include="Security\Server.sql" />
-    <Build Include="Security\Run.sql" />
-    <Build Include="Security\History.sql" />
-    <Build Include="Security\Check.sql" />
+    <Build Include="History\Tables\App_MainRunParameters.sql" />
+    <Build Include="History\Tables\Debug_DetailRun.sql" />
     <Build Include="Security\Background.sql" />
-    <Build Include="dbo\Tables\TriggerEvent.sql" />
-    <Build Include="dbo\Tables\Setup_Players.sql" />
-    <Build Include="dbo\Tables\App_IgnoreList.sql" />
-    <Build Include="dbo\Tables\App_Exeption.sql" />
-    <Build Include="dbo\Tables\App_CodeType.sql" />
-    <Build Include="Setup\Stored Procedures\usp_Monitor_CheckServerObject.sql" />
-    <Build Include="Setup\Stored Procedures\usp_Help.sql" />
-    <Build Include="Setup\Stored Procedures\usp_CreateServerTrigger.sql" />
-    <Build Include="History\Stored Procedures\usp_SetCleanUp.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Schema_FindPreviousModifications.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Schema_FindMissingExecutePermissions.sql" />
-    <Build Include="dbo\Stored Procedures\usp_Schema_FindMissingCommentFromToday.sql" />
-    <Build Include="dbo\Stored Procedures\usp_DesignStandards_ThreePartNames.sql" />
-    <Build Include="dbo\Stored Procedures\usp_DesignStandard_UseOfIdentity.sql" />
-    <Build Include="dbo\Stored Procedures\usp_DesignStandard_UnusedPartition.sql" />
-    <Build Include="dbo\Stored Procedures\usp_DesignStandard_MissingGDPRSuportMasking.sql" />
-    <Build Include="dbo\Stored Procedures\usp_DesignStandard_MissingGDPRSuportEncryptionOriginalDataType.sql" />
-    <Build Include="dbo\Stored Procedures\usp_App_TestSP_SupposedToFail.sql">
-      <QuotedIdentifier>Off</QuotedIdentifier>
-    </Build>
-    <Build Include="dbo\Stored Procedures\usp_App_RunCheck_Object.sql" />
-    <Build Include="Util\Stored Procedures\USP_SendMail.sql" />
-    <Build Include="Util\Stored Procedures\USP_TableToHTML.sql" />
+    <Build Include="Security\CanDel.sql" />
+    <Build Include="Security\Check.sql" />
+    <Build Include="Security\History.sql" />
+    <Build Include="Security\Run.sql" />
+    <Build Include="Security\Server.sql" />
+    <Build Include="Security\Setup.sql" />
+    <Build Include="Security\UDR_CodeSmell.sql" />
     <Build Include="Security\Util.sql" />
-    <Build Include="Util\Stored Procedures\USP_ScriptTableData.sql" />
-    <Build Include="Util\Stored Procedures\USP_PrintMax.sql" />
-    <Build Include="Util\Stored Procedures\USP_PrintConfigTableData.sql" />
-    <Build Include="dbo\Views\vw_GeneralCheck.sql" />
-    <Build Include="dbo\Functions\GetParsedPERSIName.sql" />
-    <Build Include="dbo\Stored Procedures\usp_UserCodeSmells_NonCompiledOldVersionSPs.sql" />
-    <Build Include="dbo\Stored Procedures\usp_DesignStandards_CleanOldVersionSPs.sql" />
-    <Build Include="dbo\Stored Procedures\usp_DesignStandards_CheckInputsPrefix.sql" />
+    <Build Include="Server\StoredProcedures\usp_App_RunCheck.sql" />
+    <Build Include="Server\Tables\Passwords.sql" />
+    <Build Include="Server\Tables\VM_MemoryOverhead.sql" />
+    <Build Include="Setup\StoredProcedures\usp_CleanUp_LogTables.sql" />
+    <Build Include="Setup\StoredProcedures\usp_CleanUp.sql" />
+    <Build Include="Setup\StoredProcedures\usp_CreateServerTrigger.sql" />
+    <Build Include="Setup\StoredProcedures\usp_CreateSPTemplate.sql" />
+    <Build Include="Setup\StoredProcedures\usp_Help.sql" />
+    <Build Include="Setup\StoredProcedures\usp_Monitor_CheckServerObject.sql" />
+    <Build Include="Setup\StoredProcedures\usp_StatUp.sql" />
+    <Build Include="Storage\Data.sql" />
+    <Build Include="Util\Functions\UDF_ConvertTimeToHHMMSS.sql" />
+    <Build Include="Util\StoredProcedures\usp_clr_ExecuteByDotNet.sql" />
+    <Build Include="Util\StoredProcedures\usp_PrintConfigTableData.sql" />
+    <Build Include="Util\StoredProcedures\usp_PrintMax.sql" />
+    <Build Include="Util\StoredProcedures\usp_ScriptTableData.sql" />
+    <Build Include="Util\StoredProcedures\usp_SendMail.sql" />
+    <Build Include="Util\StoredProcedures\usp_TableToHTML.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Assemblies\CodeSmellCLR.dll" />
-    <None Include="README.md" />
+    <PostDeploy Include="PostDeployment_Data.sql" />
   </ItemGroup>
   <ItemGroup>
-    <Reference Include="CodeSmallesCLR">
-      <HintPath>Assemblies\CodeSmallesCLR.dll</HintPath>
-      <SqlAssemblyName>CodeSmallesCLR</SqlAssemblyName>
-      <IsModelAware>True</IsModelAware>
-      <GenerateSqlClrDdl>False</GenerateSqlClrDdl>
-      <SqlOwnerName>dbo</SqlOwnerName>
-      <SqlPermissionSet>EXTERNAL_ACCESS</SqlPermissionSet>
-    </Reference>
-  </ItemGroup>
-  <ItemGroup>
-    <PostDeploy Include="Script.PostDeployment_DATA.sql" />
+    <ProjectReference Include="..\CodeSmallesCLR\CodeSmallesCLR.sqlproj">
+      <Name>CodeSmallesCLR</Name>
+      <Project>{573985c9-a78a-4010-a9ad-3aa7f9fbf155}</Project>
+      <Private>True</Private>
+      <SuppressMissingDependenciesErrors>False</SuppressMissingDependenciesErrors>
+    </ProjectReference>
   </ItemGroup>
 </Project>
