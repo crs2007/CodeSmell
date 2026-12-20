@@ -1,0 +1,4 @@
+CREATE ROLE [UDR_CodeSmell]
+    AUTHORIZATION [dbo];
+GO
+

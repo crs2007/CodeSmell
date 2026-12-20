@@ -1,4 +1,4 @@
-﻿-- =============================================
+-- =============================================
 -- Author:		Sharon
 -- Create date: 09/05/2022
 -- Description:	Return parsed PERSI name
@@ -20,3 +20,5 @@ BEGIN
 	RETURN @Value;
 
 END
+GO
+

@@ -1,7 +1,4 @@
-﻿CREATE SCHEMA [Server]
+CREATE SCHEMA [Server]
     AUTHORIZATION [dbo];
-
-
-
-
+GO
 

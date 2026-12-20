@@ -1,9 +1,4 @@
-﻿CREATE SCHEMA [Setup]
+CREATE SCHEMA [Setup]
     AUTHORIZATION [dbo];
-
-
-
-
-
-
+GO
 
